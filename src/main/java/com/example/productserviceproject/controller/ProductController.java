@@ -64,7 +64,7 @@ public class ProductController {
 
     @PutMapping("/{productId}")
     public ResponseEntity<ResultObject> putProduct (@PathVariable long productId,
-                                                    @RequestBody ProductDtoUpdate productDtoUpdate,
+                                                    @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
                                                     HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
@@ -87,7 +87,7 @@ public class ProductController {
 
     @PatchMapping("{productId}")
     public ResponseEntity<ResultObject> patchProduct (@PathVariable long productId,
-                                                      @RequestBody ProductDtoUpdate productDtoUpdate,
+                                                      @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
                                                       HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
