@@ -9,6 +9,7 @@ import com.example.productserviceproject.model.ProductDtoUpdate;
 import com.example.productserviceproject.repository.ResultObjectRepository;
 import com.example.productserviceproject.service.ProductService;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,7 +49,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<ResultObject> postProduct (@RequestBody ProductDtoPost productDtoPost,
+    public ResponseEntity<ResultObject> postProduct (@RequestBody @Valid ProductDtoPost productDtoPost,
                                                      HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
