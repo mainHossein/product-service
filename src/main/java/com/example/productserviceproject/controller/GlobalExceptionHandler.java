@@ -150,7 +150,7 @@ public class GlobalExceptionHandler {
 
     private ResultObject response(HttpServletRequest request) {
         if (request.getRemoteAddr().equals("0:0:0:0:0:0:0:1")) {
-            client.setClientIp("localhost");
+            client.setClientIp("127.0.0.1");
         } else {
             client.setClientIp(request.getRemoteAddr());
         }

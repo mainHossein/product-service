@@ -1,5 +1,5 @@
-# product-service
-The service related to product management
+# product service
+Service related to product management
 
 base url: http://localhost:8080
 

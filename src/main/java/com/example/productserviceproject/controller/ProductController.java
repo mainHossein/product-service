@@ -132,7 +132,7 @@ public class ProductController {
     private ResponseEntity<ResultObject> getResultObjectResponseEntity(HttpStatus httpStatus,
                                                                        HttpServletRequest request) {
         if (request.getRemoteAddr().equals("0:0:0:0:0:0:0:1")) {
-            client.setClientIp("localhost");
+            client.setClientIp("127.0.0.1");
         } else {
             client.setClientIp(request.getRemoteAddr());
         }

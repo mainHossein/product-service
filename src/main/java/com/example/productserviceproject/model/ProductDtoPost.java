@@ -23,5 +23,6 @@ public class ProductDtoPost {
     @Min(value = 0)
     private Double price;
     @NotNull
+    @Min(value = 0)
     private Integer quantity;
 }
