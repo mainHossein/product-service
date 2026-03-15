@@ -1,7 +1,7 @@
 # product service
 Service related to product management
 
-base url: http://localhost:8080/api/v1/product
+base url: http://localhost:8081/api/v1/product
 
 1-get product :
 
@@ -19,7 +19,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X GET http://localhost:8080/api/v1/product/products/1
+            curl -X GET http://localhost:8081/api/v1/product/products/1
         response : 
             {
                 "productDtoGet":{
@@ -61,7 +61,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X POST http://localhost:8080/api/v1/product/products
+            curl -X POST http://localhost:8081/api/v1/product/products
             -d 
                 '{
                     "brand":"HP",
@@ -113,7 +113,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X PUT http://localhost:8080/api/v1/product/products/1006
+            curl -X PUT http://localhost:8081/api/v1/product/products/1006
             -d 
                 '{
                     "brand":"Asus",
@@ -165,7 +165,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X PATCH http://localhost:8080/api/v1/product/products/1006 
+            curl -X PATCH http://localhost:8081/api/v1/product/products/1006 
             -d 
                 '{
                     "price" : 878.99
@@ -205,7 +205,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X DELETE http://localhost:8080/api/v1/product/products/1006
+            curl -X DELETE http://localhost:8081/api/v1/product/products/1006
 
         response : 
             {
@@ -237,7 +237,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X GET http://localhost:8080/api/v1/product/inventory/increase/1?quantity=1
+            curl -X GET http://localhost:8081/api/v1/product/inventory/increase/1?quantity=1
 
         response : 
             {
@@ -251,7 +251,7 @@ base url: http://localhost:8080/api/v1/product
                 }
             }
 
-6-decrease inventory :
+7-decrease inventory :
 
     end point : /inventory/decrease/{product_id}
 
@@ -269,7 +269,7 @@ base url: http://localhost:8080/api/v1/product
 
     example:
         request :
-            curl -X GET http://localhost:8080/api/v1/product/inventory/decrease/1?quantity=1
+            curl -X GET http://localhost:8081/api/v1/product/inventory/decrease/1?quantity=1
 
         response : 
             {
