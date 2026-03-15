@@ -16,6 +16,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -40,7 +41,21 @@ public class GlobalExceptionHandler {
         metaData = new MetaData();
         status = new Status();
         status.setStatusCode(400);
-        status.setMessage("Product id should be only numbers");
+        status.setMessage("Problem with arguments. Path variable or query param is incorrect!");
+        ResultObject savedObject = response(request);
+        responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
+        return responseEntity;
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ResultObject> misingQueryParam(HttpServletRequest request) {
+        result = new ResultObject();
+        client = new Client();
+        metaData = new MetaData();
+        status = new Status();
+        status.setStatusCode(400);
+        status.setMessage("Missing query params!");
         ResultObject savedObject = response(request);
         responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
         return responseEntity;
@@ -57,34 +72,6 @@ public class GlobalExceptionHandler {
         status.setMessage("Not Found!");
         ResultObject savedObject = response(request);
         responseEntity = new ResponseEntity<>(savedObject, HttpStatus.NOT_FOUND);
-        return responseEntity;
-    }
-
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ResponseEntity<ResultObject> duplicatedPrimaryKey(HttpServletRequest request) {
-        result = new ResultObject();
-        client = new Client();
-        metaData = new MetaData();
-        status = new Status();
-        status.setStatusCode(400);
-        status.setMessage("Product with this id already exists!");
-        ResultObject savedObject = response(request);
-        responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
-        return responseEntity;
-    }
-
-    @ExceptionHandler(ConstraintViolationException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public ResponseEntity<ResultObject> nullField(HttpServletRequest request) {
-        result = new ResultObject();
-        client = new Client();
-        metaData = new MetaData();
-        status = new Status();
-        status.setStatusCode(400);
-        status.setMessage("Fields shouldn't be null!");
-        ResultObject savedObject = response(request);
-        responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
         return responseEntity;
     }
 
@@ -126,6 +113,34 @@ public class GlobalExceptionHandler {
         status.setMessage("Method not allowed!");
         ResultObject savedObject = response(request);
         responseEntity = new ResponseEntity<>(savedObject, HttpStatus.METHOD_NOT_ALLOWED);
+        return responseEntity;
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ResultObject> duplicatedPrimaryKey(HttpServletRequest request) {
+        result = new ResultObject();
+        client = new Client();
+        metaData = new MetaData();
+        status = new Status();
+        status.setStatusCode(400);
+        status.setMessage("Product with this id already exists!");
+        ResultObject savedObject = response(request);
+        responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
+        return responseEntity;
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ResponseEntity<ResultObject> nullField(HttpServletRequest request) {
+        result = new ResultObject();
+        client = new Client();
+        metaData = new MetaData();
+        status = new Status();
+        status.setStatusCode(400);
+        status.setMessage("Fields shouldn't be null!");
+        ResultObject savedObject = response(request);
+        responseEntity = new ResponseEntity<>(savedObject, HttpStatus.BAD_REQUEST);
         return responseEntity;
     }
 

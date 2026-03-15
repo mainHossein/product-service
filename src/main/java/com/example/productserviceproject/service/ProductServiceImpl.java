@@ -59,8 +59,30 @@ public class ProductServiceImpl implements ProductService {
         productRepository.deleteById(productId);
     }
 
+    @Transactional
+    @Override
+    public void increaseInventory(long productId, int quantity) {
+        Product product = productRepository.getReferenceById(productId);
+        product.setInventory(product.getInventory() + quantity);
+        productRepository.save(product);
+    }
+
+    @Transactional
+    @Override
+    public void decreaseInventory(long productId, int quantity) {
+        Product product = productRepository.getReferenceById(productId);
+        product.setInventory(product.getInventory() - quantity);
+        productRepository.save(product);
+    }
+
     @Override
     public boolean idExists(long productId) {
         return productRepository.existsById(productId);
+    }
+
+    @Transactional
+    @Override
+    public boolean inventoryExists(long productId, int quantity) {
+        return productRepository.getReferenceById(productId).getInventory() >= quantity;
     }
 }

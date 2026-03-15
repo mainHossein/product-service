@@ -37,7 +37,7 @@ public class BootstrapData implements CommandLineRunner {
                     .brand(record.getBrand())
                     .model(record.getModel())
                     .price(record.getPrice())
-                    .quantity(record.getQuantity())
+                    .inventory(record.getQuantity())
                     .build());
             System.out.println(count.incrementAndGet() + " products added...");
         });

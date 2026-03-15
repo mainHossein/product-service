@@ -15,6 +15,6 @@ import lombok.Setter;
 public class ProductDtoUpdate {
     private String brand;
     private String model;
-    @Min(value = 0, message = "price must be a non-negative value")
+    @Min(value = 0)
     private Double price;
 }

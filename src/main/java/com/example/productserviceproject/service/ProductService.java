@@ -17,5 +17,11 @@ public interface ProductService {
 
     void deleteProduct(long productId);
 
+    void increaseInventory(long productId, int quantity);
+
+    void decreaseInventory(long productId, int quantity);
+
     boolean idExists(long productId);
+
+    boolean inventoryExists(long productId, int quantity);
 }

@@ -34,7 +34,7 @@ public class ProductController {
         status = new Status();
         metaData = new MetaData();
         HttpStatus httpStatus;
-        if (productService.idExists(productId)){
+        if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.getProduct(productId));
             status.setStatusCode(200);
             status.setMessage("Product found");
@@ -48,9 +48,9 @@ public class ProductController {
         return getResultObjectResponseEntity(httpStatus, request);
     }
 
-    @PostMapping
-    public ResponseEntity<ResultObject> postProduct (@RequestBody @Valid ProductDtoPost productDtoPost,
-                                                     HttpServletRequest request) {
+    @PostMapping()
+    public ResponseEntity<ResultObject> postProduct(@RequestBody @Valid ProductDtoPost productDtoPost,
+                                                    HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
         status = new Status();
@@ -63,15 +63,15 @@ public class ProductController {
     }
 
     @PutMapping("/{productId}")
-    public ResponseEntity<ResultObject> putProduct (@PathVariable long productId,
-                                                    @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
-                                                    HttpServletRequest request) {
+    public ResponseEntity<ResultObject> putProduct(@PathVariable long productId,
+                                                   @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
+                                                   HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
         status = new Status();
         metaData = new MetaData();
         HttpStatus httpStatus;
-        if (productService.idExists(productId)){
+        if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.putProduct(productId, productDtoUpdate));
             status.setStatusCode(202);
             status.setMessage("Accepted!");
@@ -85,16 +85,16 @@ public class ProductController {
         return getResultObjectResponseEntity(httpStatus, request);
     }
 
-    @PatchMapping("{productId}")
-    public ResponseEntity<ResultObject> patchProduct (@PathVariable long productId,
-                                                      @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
-                                                      HttpServletRequest request) {
+    @PatchMapping("/{productId}")
+    public ResponseEntity<ResultObject> patchProduct(@PathVariable long productId,
+                                                     @RequestBody @Valid ProductDtoUpdate productDtoUpdate,
+                                                     HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
         status = new Status();
         metaData = new MetaData();
         HttpStatus httpStatus;
-        if (productService.idExists(productId)){
+        if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.patchProduct(productId, productDtoUpdate));
             status.setStatusCode(202);
             status.setMessage("Accepted!");
@@ -108,15 +108,16 @@ public class ProductController {
         return getResultObjectResponseEntity(httpStatus, request);
     }
 
-    @DeleteMapping("{productId}")
-    public ResponseEntity<ResultObject> deleteProduct (@PathVariable long productId,
-                                                       HttpServletRequest request) {
+
+    @DeleteMapping("/{productId}")
+    public ResponseEntity<ResultObject> deleteProduct(@PathVariable long productId,
+                                                      HttpServletRequest request) {
         result = new ResultObject();
         client = new Client();
         status = new Status();
         metaData = new MetaData();
         HttpStatus httpStatus;
-        if (productService.idExists(productId)){
+        if (productService.idExists(productId)) {
             productService.deleteProduct(productId);
             status.setStatusCode(200);
             status.setMessage("Ok!");

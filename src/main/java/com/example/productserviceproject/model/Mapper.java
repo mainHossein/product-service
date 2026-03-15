@@ -16,38 +16,7 @@ public class Mapper {
         product.setBrand(dtoPost.getBrand());
         product.setModel(dtoPost.getModel());
         product.setPrice(dtoPost.getPrice());
-        product.setQuantity(dtoPost.getQuantity());
+        product.setInventory(dtoPost.getInventory());
         return product;
     }
-//    public ProductDtoPost productToDtoPost(Product product) {
-//        ProductDtoPost productDtoPost =new ProductDtoPost();
-//        productDtoPost.setModel(product.getModel());
-//        productDtoPost.setBrand(product.getBrand());
-//        productDtoPost.setPrice(product.getPrice());
-//        productDtoPost.setQuantity(product.getQuantity());
-//        return productDtoPost;
-//    }
-//    public ProductDtoUpdate productToDtoUpdate(Product product) {
-//        ProductDtoUpdate productDtoUpdate = new ProductDtoUpdate();
-//        productDtoUpdate.setBrand(product.getBrand());
-//        productDtoUpdate.setModel(product.getModel());
-//        productDtoUpdate.setPrice(product.getPrice());
-//        return productDtoUpdate;
-//    }
-//
-//    public ProductDtoGet productDtoPostToGet(ProductDtoPost productDtoPost) {
-//        ProductDtoGet productDtoGet = new ProductDtoGet();
-//        productDtoGet.setBrand(productDtoPost.getBrand());
-//        productDtoGet.setModel(productDtoPost.getModel());
-//        productDtoGet.setPrice(productDtoPost.getPrice());
-//        return productDtoGet;
-//    }
-//
-//    public ProductDtoGet productDtoUpdateToGet(ProductDtoUpdate productDtoUpdate) {
-//        ProductDtoGet productDtoGet = new ProductDtoGet();
-//        productDtoGet.setBrand(productDtoUpdate.getBrand());
-//        productDtoGet.setModel(productDtoUpdate.getModel());
-//        productDtoGet.setPrice(productDtoUpdate.getPrice());
-//        return productDtoGet;
-//    }
 }
