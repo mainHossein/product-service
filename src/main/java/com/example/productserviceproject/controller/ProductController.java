@@ -48,7 +48,7 @@ public class ProductController {
         return getResultObjectResponseEntity(httpStatus, request);
     }
 
-    @PostMapping()
+    @PostMapping
     public ResponseEntity<ResultObject> postProduct(@RequestBody @Valid ProductDtoPost productDtoPost,
                                                     HttpServletRequest request) {
         result = new ResultObject();

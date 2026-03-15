@@ -1,7 +1,7 @@
 # product service
 Service related to product management
 
-base url: http://localhost:8080
+base url: http://localhost:8080/api/v1/product
 
 1-get product :
 
@@ -19,7 +19,7 @@ base url: http://localhost:8080
 
     example:
         request :
-            curl -X GET http://localhost:8080/products/1
+            curl -X GET http://localhost:8080/api/v1/product/products/1
         response : 
             {
                 "productDtoGet":{
@@ -61,7 +61,7 @@ base url: http://localhost:8080
 
     example:
         request :
-            curl -X POST http://localhost:8080/products
+            curl -X POST http://localhost:8080/api/v1/product/products
             -d 
                 '{
                     "brand":"HP",
@@ -113,7 +113,7 @@ base url: http://localhost:8080
 
     example:
         request :
-            curl -X PUT http://localhost:8080/products/1006
+            curl -X PUT http://localhost:8080/api/v1/product/products/1006
             -d 
                 '{
                     "brand":"Asus",
@@ -165,7 +165,7 @@ base url: http://localhost:8080
 
     example:
         request :
-            curl -X PATCH http://localhost:8080/products/1006 
+            curl -X PATCH http://localhost:8080/api/v1/product/products/1006 
             -d 
                 '{
                     "price" : 878.99
@@ -205,7 +205,7 @@ base url: http://localhost:8080
 
     example:
         request :
-            curl -X DELETE http://localhost:8080/products/1006
+            curl -X DELETE http://localhost:8080/api/v1/product/products/1006
 
         response : 
             {
@@ -215,6 +215,70 @@ base url: http://localhost:8080
                     "status":{
                         "statusCode":200,
                         "message":"Ok!"
+                    }
+                }
+            }
+
+6-increase inventory :
+
+    end point : /inventory/increase/{product_id}
+
+    path variables : 
+        product_id ->
+            type : Long
+
+    query params : 
+        quantity ->
+            type : Integer
+
+    data : null
+    
+    headers : null
+
+    example:
+        request :
+            curl -X GET http://localhost:8080/api/v1/product/inventory/increase/1?quantity=1
+
+        response : 
+            {
+                "productDtoGet":null,
+                "metaData":{
+                    "requestId":"7e19c5ef-eeea-40da-a1da-71631c9061c6",
+                    "status":{
+                        "statusCode":202,
+                        "message":"Inventory increased 1 units!"
+                    }
+                }
+            }
+
+6-decrease inventory :
+
+    end point : /inventory/decrease/{product_id}
+
+    path variables : 
+        product_id ->
+            type : Long
+
+    query params : 
+        quantity ->
+            type : Integer
+
+    data : null
+    
+    headers : null
+
+    example:
+        request :
+            curl -X GET http://localhost:8080/api/v1/product/inventory/decrease/1?quantity=1
+
+        response : 
+            {
+                "productDtoGet":null,
+                "metaData":{
+                    "requestId":"c9bb025c-747a-47ff-bbe6-d0948ddaf9cd",
+                    "status":{
+                        "statusCode":202,
+                        "message":"Inventory decreased 1 units!"
                     }
                 }
             }
