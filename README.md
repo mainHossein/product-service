@@ -244,7 +244,7 @@ base url: http://localhost:8081/api/v1/product
                 "productDtoGet":null,
                 "metaData":{
                     "requestId":"7e19c5ef-eeea-40da-a1da-71631c9061c6",
-                    "status":{
+"status":{
                         "statusCode":202,
                         "message":"Inventory increased 1 units!"
                     }
