@@ -25,6 +25,7 @@ public class InventoryController {
     private Client client;
     private Status status;
     private MetaData metaData;
+    private final HttpStatus httpStatus = HttpStatus.OK;
 
     @GetMapping("/increase/{productId}")
     public ResponseEntity<ResultObject> increaseInventory(@PathVariable long productId,
@@ -35,17 +36,14 @@ public class InventoryController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             productService.increaseInventory(productId, quantity);
             status.setStatusCode(202);
             status.setMessage("Inventory increased " + quantity + " units!");
-            httpStatus = HttpStatus.ACCEPTED;
 
         } else {
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }
@@ -59,23 +57,19 @@ public class InventoryController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             if (productService.inventoryExists(productId, quantity)) {
                 productService.decreaseInventory(productId, quantity);
                 status.setStatusCode(202);
                 status.setMessage("Inventory decreased " + quantity + " units!");
-                httpStatus = HttpStatus.ACCEPTED;
             } else {
                 status.setStatusCode(422);
                 status.setMessage("This quantity is more than inventory");
-                httpStatus = HttpStatus.UNPROCESSABLE_ENTITY;
             }
 
         } else {
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }

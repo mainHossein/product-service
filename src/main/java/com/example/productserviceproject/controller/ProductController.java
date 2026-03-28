@@ -26,6 +26,7 @@ public class ProductController {
     private Client client;
     private Status status;
     private MetaData metaData;
+    private final HttpStatus httpStatus = HttpStatus.OK;
 
     @GetMapping("/{productId}")
     public ResponseEntity<ResultObject> getProduct(@PathVariable long productId, HttpServletRequest request) {
@@ -33,17 +34,14 @@ public class ProductController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.getProduct(productId));
             status.setStatusCode(200);
             status.setMessage("Product found");
-            httpStatus = HttpStatus.OK;
         } else {
             result.setProductDtoGet(null);
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }
@@ -55,7 +53,6 @@ public class ProductController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus = HttpStatus.CREATED;
         status.setStatusCode(201);
         status.setMessage("Product created!");
         result.setProductDtoGet(productService.postProduct(productDtoPost));
@@ -70,17 +67,14 @@ public class ProductController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.putProduct(productId, productDtoUpdate));
             status.setStatusCode(202);
             status.setMessage("Accepted!");
-            httpStatus = HttpStatus.ACCEPTED;
         } else {
             result.setProductDtoGet(null);
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }
@@ -93,17 +87,14 @@ public class ProductController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             result.setProductDtoGet(productService.patchProduct(productId, productDtoUpdate));
             status.setStatusCode(202);
             status.setMessage("Accepted!");
-            httpStatus = HttpStatus.ACCEPTED;
         } else {
             result.setProductDtoGet(null);
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }
@@ -116,16 +107,13 @@ public class ProductController {
         client = new Client();
         status = new Status();
         metaData = new MetaData();
-        HttpStatus httpStatus;
         if (productService.idExists(productId)) {
             productService.deleteProduct(productId);
             status.setStatusCode(200);
             status.setMessage("Ok!");
-            httpStatus = HttpStatus.OK;
         } else {
             status.setStatusCode(404);
             status.setMessage("Product not found");
-            httpStatus = HttpStatus.NOT_FOUND;
         }
         return getResultObjectResponseEntity(httpStatus, request);
     }
